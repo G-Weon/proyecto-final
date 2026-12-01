@@ -108,7 +108,7 @@ main {
     outline: 3px solid #00529b;
     outline-offset: 2px;
 }
-#title{
+.title{
     color: #00529b;
 }
 
@@ -163,6 +163,7 @@ nav { display: flex; flex-wrap: wrap; gap: 1rem; }
 #modal-carrito::backdrop{ 
     background: #0f172a99;
 }
+
 
 /* adaptador movil*/
 
