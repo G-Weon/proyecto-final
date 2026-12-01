@@ -10,8 +10,8 @@ const { join, extname, normalize, sep } = require("node:path");
 // modificacion
 
 // Dirección local y puerto donde escuchará el servidor.
-const host = "127.0.0.1";
-const puerto = 3000;
+const host = "0.0.0.0";
+const puerto = process.env.PORT || 3000;
 const origen = `http://${host}:${puerto}`;
 
 // Arreglo temporal donde se almacenan los productos.
