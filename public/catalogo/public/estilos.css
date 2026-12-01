@@ -1,0 +1,165 @@
+body {
+    margin: 0;
+    padding: 0;
+}
+/*logo*/
+
+#logf{
+
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: #ffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+
+#head{
+  justify-content: center;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 30px
+
+}
+#head img{
+    width: 150px;
+}
+.logo-text{
+text-align: center;
+  max-width: 480px;
+  padding: 20px;
+}
+.subtitulo-superior {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #72a138; 
+  margin: 0 0 -8px 0;
+  letter-spacing: 0.3px;
+}
+
+.titulo-principal {
+  font-family: 'Playfair Display', serif;
+  font-size: 72px;
+  font-weight: 700;
+  color: #00529b; 
+  margin: 0;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.linea-divisoria {
+  width: 100%;
+  height: 2px;
+  background-color: #72a138;
+  margin: 6px 0 10px 0;
+}
+
+.lema-inferior {
+  font-family: 'Lora', serif;
+  font-size: 17px;
+  font-weight: 400;
+  color: #1a1a1a;
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+main {
+     max-width: 48rem; margin: auto;
+     }
+
+#main_bar{
+    background-color: rgb(159, 232, 159);
+    display: flex;
+    justify-content: center;
+    /* fija la barra hasta que se llega a arriba y evita que los mapas se transapasen la barra */
+}
+
+#main_bar ul{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    margin: 0;
+    padding: 10px 0;
+    list-style: none;
+}
+
+#main_bar a {
+    text-decoration: none;
+    font-size: 25px;
+    font-family: "Cormorant Garamond", serif;
+    font-weight: bold;
+    color: #4375ca;
+
+    padding: 5px 10px;
+    white-space: nowrap;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    user-select: none;
+}
+#main_bar a:focus-visible{
+    outline: 3px solid #00529b;
+    outline-offset: 2px;
+}
+#title{
+    color: #00529b;
+}
+
+button, .boton {
+display: inline-block;
+background: #9fe89f;
+color: #00529b ;
+border: 0;
+border-radius: .4rem;
+padding: .6rem .9rem;
+font: inherit;
+text-decoration: none;
+cursor: pointer;
+}
+button:disabled { opacity: .65; }
+dialog { border: 1px solid #94a3b8; border-radius: .5rem; }
+dialog::backdrop { background: #0f172a99; }
+input { width: 6rem; padding: .4rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .6rem; border-bottom: 1px solid #94a3b8; }
+
+.formulario-admin {
+display: grid;
+gap: .6rem;
+max-width: 28rem;
+}
+.formulario-admin input {
+box-sizing: border-box;
+width: 100%;
+font: inherit;
+}
+.formulario-admin button { justify-self: start; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+/* Carrito */
+.tabla-carrito{
+     overflow-x: auto; 
+}
+.acciones-carrito { display: flex; flex-wrap: wrap;
+    gap: .6rem;
+    margin: 1rem 0; 
+}
+#modal-carrito{
+    width: min(48rem, calc(100% - 3rem));
+    max-height: 85vh;
+    overflow: auto; 
+}
+#modal-carrito input{
+    width: 4rem;
+    font: inherit;
+}
+#modal-carrito::backdrop{ 
+    background: #0f172a99;
+}

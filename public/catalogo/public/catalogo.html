@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Catálogo de productos</title>
+    <link rel="stylesheet" href="/estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Playfair+Display:wght@600;700&family=Lora:wght@400&display=swap" rel="stylesheet">
+    <script src="/catalogo.js" defer></script>
+</head>
+<body>
+            <div id="logf">
+    <header id="head">
+        <img src="/imagen/Logo.png" alt="Logo Laboratorio Clínico La Piedad">
+    <div class="logo-text">
+        <p class="subtitulo-superior">Análisis clínicos y gabinete</p>
+    
+        <h1 class="titulo-principal">La Piedad</h1 >
+    
+<div class="linea-divisoria"></div>
+
+    <p class="lema-inferior">Ética y precisión al cuidado de su salud</p>
+        </div>
+
+    </header>
+    <nav id="main_bar">
+        <ul>
+        <li><a href="/index.html#ad"> Conocenos</a></li>
+        <li><a href="/index.html#contact">Contacto</a></li>
+        <li><a href="/index.html#esp"> Nuestros Servicios</a></li>
+        <li><a href="https://wa.me/525513582029?text=Quiero%20recibir%20informaci%C3%B3n" target="_blank"> Agenda tu cita </a></li>
+        <li><a href="/index.html">Inicio</a></li>
+        </ul>
+    </nav>
+    </div>
+    <main>
+        <h1 id="title">Catálogo de productos</h1>
+    <p id="estado" role="status">Cargando catálogo…</p>
+
+            <!--- Boton de carrito --->
+            <button id="abrir-carrito" type="button">
+                Ver carrito (0)
+            </button>
+            <a class="boton" href="/administracion">Administrar catálogo</a>
+
+    <table>
+        <thead>
+            <!-- encabezados de tabla -->
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Precio (MXN)</th>
+                <th scope="col"></th>
+            </tr>
+        </thead>
+        <!-- Inserta las tablas con js -->
+            <tbody id="filas"></tbody>
+    </table>
+
+    <!-- Modal de  carrito -->
+     <dialog id="modal-carrito" aria-labelledby="titulo-carrito">
+      <h2 id="titulo-carrito">Carrito de compras</h2>
+        <p id="estado-carrito" role="status">El carrito está vacío.</p>
+      <div class="tabla-carrito">
+            <!-- carrito -->
+        <table>
+          <thead>
+            <tr>
+                <th scope="col">Producto</th>
+                <th scope="col">Precio (MXN)</th>
+                <th scope="col">Cantidad</th>
+                <th scope="col">Subtotal (MXN)</th>
+                <th scope="col">Acción</th>
+            </tr>
+          </thead>
+
+          <tbody id="filas-carrito"></tbody>
+        </table>
+      </div>
+          <!-- carrito -->
+
+        <p><strong>Total (MXN) $<span id="total-carrito">0.00</span></strong></p>
+      <div class="acciones-carrito">
+        <button id="pagar" type="button" disabled>Pagar</button>
+        <button id="vaciar-carrito" type="button" disabled>Vaciar carrito</button>
+        <button id="cerrar-carrito" type="button">Seguir comprando</button>
+      </div>
+    </dialog>
+
+    <!-- carrito -->
+
+    </main>
+</body>
+</html>

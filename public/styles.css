@@ -1,0 +1,649 @@
+html{
+  scroll-behavior: smooth;
+}
+/* ancla de menú*/
+h2[id], .text-main[id]{
+  /* experimental */
+  scroll-margin-top: calc(var(--alto-cabecera, 100px) + 10px);
+  
+}
+
+body{
+    margin: 0;
+    padding: 0;
+}
+
+/*logo*/
+
+#logf{
+
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: #ffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+
+#head{
+  justify-content: center;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 30px
+
+}
+#head img{
+    width: 150px;
+}
+.logo-text{
+text-align: center;
+  max-width: 480px;
+  padding: 20px;
+}
+.subtitulo-superior {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #72a138; 
+  margin: 0 0 -8px 0;
+  letter-spacing: 0.3px;
+}
+
+.titulo-principal {
+  font-family: 'Playfair Display', serif;
+  font-size: 72px;
+  font-weight: 700;
+  color: #00529b; 
+  margin: 0;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.linea-divisoria {
+  width: 100%;
+  height: 2px;
+  background-color: #72a138;
+  margin: 6px 0 10px 0;
+}
+
+.lema-inferior {
+  font-family: 'Lora', serif;
+  font-size: 17px;
+  font-weight: 400;
+  color: #1a1a1a;
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+/*FIN DE LOGO*/
+
+/*carrusel*/
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 20px 0;
+    box-sizing: border-box;
+    background-color: none;
+    overflow: visible;
+}
+.class-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+.cardList {
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+.card-item{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+.card-item .card-image {
+  user-select: none;
+  display: block;
+  margin: 0 auto;
+
+  padding: 5px;
+  box-sizing: border-box;
+  
+  width: 100%;
+  max-width: 420px;
+  height: 400px;
+  object-fit: contain;
+
+  background-color: #f3fbe9;
+  border-radius: 20px;
+}
+.class-wrapper .swiper-button-prev,
+.class-wrapper .swiper-button-next {
+    color: #00529b;
+}
+
+#main_bar{
+    background-color: #9fe89f;
+    display: flex;
+    justify-content: center;
+    /* fija la barra hasta que se llega a arriba y evita que los mapas se transapasen la barra */
+}
+
+#main_bar ul{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    margin: 0;
+    padding: 10px 0;
+    list-style: none;
+}
+
+#main_bar a {
+    text-decoration: none;
+    font-size: 25px;
+    font-family: "Cormorant Garamond", serif;
+    font-weight: bold;
+    color: #4375ca;
+
+    padding: 5px 10px;
+    white-space: nowrap;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    user-select: none;
+}
+#main_bar a:focus-visible{
+    outline: 3px solid #00529b;
+    outline-offset: 2px;
+}
+/*FIN DE Navegador de opciones*/
+
+/*Botones*/
+.botonesp {
+  --c1: #202020;
+  --c2: #00529b;
+  --size-letter: 22.2px;
+  padding:1rem 1px;
+  font-size: var(--size-letter);
+
+  background-color: transparent;
+  border: calc(var(--size-letter) / 6) solid var(--c2);
+  border-radius: 0.2em;
+  cursor: pointer;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: bolder;
+
+  overflow: hidden;
+  position: relative;
+  transition: 300ms cubic-bezier(0.83, 0, 0.17, 1);
+
+  & > .text {
+    font-weight: 700;
+    color: var(--c2);
+    position: relative;
+    z-index: 1;
+    transition: color 700ms cubic-bezier(0.83, 0, 0.17, 1);
+
+  }
+}
+
+.botonesp::after {
+  content: "";
+
+  width: 0;
+  height: calc(300% + 1em);
+
+  position: absolute;
+  translate: -50% -50%;
+  inset: 50%;
+  rotate: 30deg;
+
+  background-color: var(--c2);
+  transition: 1000ms cubic-bezier(0.83, 0, 0.17, 1);
+}
+
+.botonesp:hover {
+  & > .text {
+    color: #fff
+  }
+  &::after {
+    width: calc(120% + 1em);
+  }
+}
+
+.botonesp:active {
+  scale: 0.98;
+  filter: brightness(0.9);
+}
+/*Modal*/
+#modal-info1{
+  width: min(560px, 92vw);
+  max-height: min(85vh, 640px);
+  padding: 0;
+  border: 2px solid #72a138;
+  border-radius: 16px;
+  background: #fff;
+  color: #1a1a1a;
+  font-family: Lora, serif;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 40, 80, .35);
+}
+
+#modal-info1[open]{
+  display: flex;
+  flex-direction: column;
+  animation: modal-entra 260ms cubic-bezier(.2, .8, .2, 1);
+}
+#modal-info1::backdrop{
+  background: rgba(0, 32, 64, .55);
+  backdrop-filter: blur(5px);
+}
+@keyframes modal-entra{
+  from{ opacity: 0; transform: translateY(14px) scale(.97); }
+  to{ opacity: 1; transform: none; }
+}
+
+#modal-info1 h2{
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 1.5rem 1.75rem 1rem;
+  background: #f3fbe9;
+  border-bottom: 2.3px solid #72a138;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #00529b;
+}
+
+#modal-info1 p{
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: block;
+  margin: 0;
+  padding: 1.25rem 1.75rem;
+  font-family: Lora, serif;
+  font-size: 18px;
+  line-height: 1.7;
+  color: #1a1a1a;
+}
+
+/* Botón Cerrar: mismo azul de los botones de servicios */
+#modal-info1 #modal-close{
+  flex: 0 0 auto;
+  align-self: flex-end;
+  margin: 0 1.75rem 1.25rem;
+  min-height: 44px;
+  padding: .6rem 1.6rem;
+  border: 2px solid #00529b;
+  border-radius: 10px;
+  background: transparent;
+  color: #00529b;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+#modal-info1 #modal-close:hover{
+  background: #00529b;
+  color: #fff;
+}
+#modal-info1 #modal-close:focus-visible{
+  outline: 3px solid #72a138;
+  outline-offset: 2px;
+}
+/*Titutlos h2*/
+.text-main{
+  flex-wrap:wrap ;
+  display: flex;
+  padding: 10px ;
+  font-size: 25px;
+  color: #1148a7;
+  padding: 1.5rem 2rem;
+
+  font-family: "Cormorant Garamond", serif;
+
+}
+
+.text-main{
+  padding: 1.5rem 2rem;   /* arriba/abajo 1.5rem, lados 2rem */
+}
+.text-main h2{
+  flex-basis: 100%;       /* el título ocupa su propia línea */
+  margin: 0 0 0.75rem 0;  /* separación con el texto de abajo */
+}
+.titulos{
+  font-weight: bold;
+}
+
+.text-main .textoinfo, #lemainfo{
+  display: block;
+  flex-basis: 100%;
+  margin: 0;
+  padding: 0.5rem 0 0.5rem 2rem;  
+  font-size: 25px;
+  font-family: "Cormorant Garamond", serif;
+}
+/* Contacto*/
+
+.text-main .cuadroWats{
+  flex-basis: 100%;
+  max-width: 500px;
+  max-height: 200px;
+  box-sizing: border-box;
+  margin: 1rem auto;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  background: #f3fbe9;
+  border: 2px solid #72a138;
+  border-radius: 12px;
+}
+.text-main .cuadroWats p{
+  display: block;
+  margin: 0 0 1rem 0;
+  padding: 0;
+  font-size: 26px;
+  font-weight: bold;
+  color: #00529b;
+  font-family: "Cormorant Garamond", serif;
+}
+.wa-btn{
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;            /* lo centra dentro del recuadro */
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  cursor: pointer;
+  background-color: #00d757;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.199);
+  transition-duration: 0.3s;
+}
+.wa-sign{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition-duration: 0.3s;
+}
+.wa-sign svg{
+  width: 30px;
+}
+.wa-sign svg path{
+  fill: white;
+}
+.wa-text{
+  position: absolute;
+  right: 0;
+  width: 0;
+  opacity: 0;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 27px;
+  text-align: center;
+  font-weight: 400px;
+  transition-duration: 0.3s;
+}
+.wa-btn:hover{
+  width: 200px;
+  border-radius: 40px;
+}
+.wa-btn:hover .wa-sign{
+  width: 0%;          /* Reduce su espacio asignado */
+  opacity: 0;         /* Lo vuelve invisible */
+  transform: scale(0);/* Lo encoge uniformemente */
+}
+
+.wa-btn:hover .wa-text{
+  opacity: 1;
+  width: 100%;        /* Subió a 100% para centrar el texto ya sin el SVG */
+  text-align: center; /* Centra el texto "WhatsApp" en el espacio libre */
+}
+.wa-btn:active{
+  transform: translate(2px, 2px);
+}
+.wa-btn:focus-visible{
+  outline: 3px solid #00529b;
+  outline-offset: 2px;
+}
+
+/* Seccion de contacto/datos*/
+
+/* Configuración del contenedor de la fila */
+.seccion-contacto {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;                      
+  width: 100%;
+}
+
+/* Horarios */
+.contacto-contenedor .titulohorario,
+.contacto-contenedor .horario {
+  display: block;                       /* evita el flex heredado de .text-main p */
+  font-family: "Cormorant Garamond", serif;
+  font-size: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.contacto-contenedor .titulohorario {
+  font-weight: bold;                  /* "Horarios:" en negritas */
+  margin-bottom: 15px;
+}
+
+.contacto-contenedor .horario {
+  font-size: 28px;                    /* los horarios sin negritas */
+}
+
+/* Mapa Leaflet */
+#mapa{
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 100%;
+  width: 800px;
+  height: 400px;
+  /* crea su propio contexto de apilamiento para que el mapa no tape la barra sticky */
+  position: relative;
+  z-index: 0;
+}
+/* el popup hereda estilos de .text-main; se reinician aquí */
+#mapa .leaflet-popup-content{
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  color: black;
+}
+#mapa .leaflet-popup-content h2{
+  font-size: 18px;
+  margin: 0 0 6px 0;
+  color: #00529b;
+}
+#mapa .leaflet-popup-content p{
+  display: block;
+  font-size: 14px;
+  padding: 0;
+  margin: 4px 0;
+}
+
+#mapa .leaflet-popup-content a.btn-llegar{
+  display: block;
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: #00529b;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 6px;
+}
+#mapa .leaflet-popup-content a.btn-llegar:hover{
+  background: #003f78;
+}
+
+/* Foto del pop up */
+.foto-tienda{
+width: 100%; height: 140px;
+    /*recorta la imagen para mantenerse en la medida elegida*/
+object-fit: cover;
+}
+/*Texto*/
+.text-main p{
+  font-size: 25px;
+  color: black;
+  display: flex;
+  padding: 2rem;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.container-button{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  flex-basis: 100%;
+
+  padding: 3rem;
+}
+.botonesp{
+  border-radius: 16px;
+  margin-bottom: 10px;
+  height: 80px;
+  width: 200px;
+
+} 
+
+/* adaptador movil*/
+
+@media (max-width: 768px) {  
+
+  /* Encabezado */
+  #head {
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding: 8px 12px;
+  }
+  #head img {
+    width: clamp(64px, 20vw, 90px);
+    flex: 0 0 auto;
+  }
+  .logo-text {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 0;
+  }
+  .subtitulo-superior {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .titulo-principal {
+    font-size: clamp(30px, 9vw, 40px);
+  }
+  .lema-inferior {
+    font-size: 12px;
+  }
+
+  /* Menú */
+  #main_bar ul {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    gap: 1px;
+    justify-content: center;
+    overflow-x: auto;
+  }
+  #main_bar a {
+    text-align: center;
+    width: auto;
+    height: auto;
+    font-size: 15px;
+    padding: 8px 7px;
+  }
+
+  /* Secciones de texto */
+  .text-main {
+    flex-direction: column; 
+    padding: 1rem;
+    font-size: 20px;
+  }
+
+  /* Lema de texto presetancion */
+  .text-main .textoinfo, #lemainfo {
+    padding: 0.5rem 0;
+    font-size: 15px !important;
+  }
+
+  /* Botones de especialidades */
+  .container-button {
+    padding: 1rem 0;
+    gap: 0.75rem;
+  }
+  .botonesp {
+    font-size: 18px;
+    width: 45%;
+    height: 70px;
+    margin-bottom: 0;
+  }
+
+  /* Mapa */
+  #mapa {
+    width: 100%;
+    height: 300px;
+  }
+    /* Popup del mapa más compacto */
+  .foto-tienda {
+    height: 80px;
+  }
+  #mapa .leaflet-popup-content {
+    font-size: 13px;
+    margin: 10px 12px;
+  }
+  #mapa .leaflet-popup-content h2 {
+    font-size: 16px;
+  }
+  #mapa .leaflet-popup-content p {
+    font-size: 13px;
+  }
+  #mapa .leaflet-popup-content a.btn-llegar {
+    padding: 6px 10px;
+  }
+  /* Bloque de contacto*/
+    .seccion-contacto {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+  .contacto-contenedor .titulohorario,
+  .contacto-contenedor .horario {
+    font-size: 27px;
+  }
+}
+    .container{
+      align-items: center;
+    }
+    .class-wrapper {
+        max-width: 80%;
+    }
+    .card-item .card-image {
+        max-width: 90%;
+        height: 380px;
+    }

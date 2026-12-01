@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administración del catálogo</title>
+    <link rel="stylesheet" href="/estilos.css">
+    <script src="/administracion.js" defer></script>
+</head>
+<body>
+            <div id="logf">
+    <header id="head">
+        <img src="/imagen/Logo.png" alt="Logo Laboratorio Clínico La Piedad">
+    <div class="logo-text">
+        <p class="subtitulo-superior">Análisis clínicos y gabinete</p>
+    
+        <h1 class="titulo-principal">La Piedad</h1 >
+    
+<div class="linea-divisoria"></div>
+
+    <p class="lema-inferior">Ética y precisión al cuidado de su salud</p>
+        </div>
+
+    </header>
+    <nav id="main_bar">
+        <ul>
+        <li><a href="#ad"> Conocenos</a></li>
+        <li><a href="#contact">Contacto</a></li>
+        <li><a href="#esp"> Nuestros Servicios</a></li>
+        <li><a href="https://wa.me/525513582029?text=Quiero%20recibir%20informaci%C3%B3n" target="_blank"> Agenda tu cita </a></li>
+        </ul>
+    </nav>
+    </div>
+        <main>
+            <nav aria-label="Navegación">
+                <a href="/">Inicio</a>
+                <a href="/catalogo">Ver catálogo</a>
+            </nav>
+            <h1>Administración del catálogo</h1>
+                <h2>Agregar producto</h2>
+            <p>El servidor asignará el ID del producto.</p>
+            <form id="alta-producto" class="formulario-admin">
+                <label for="nombre">Nombre</label>
+                    <input id="nombre" name="nombre" type="text" maxlength="100" required>
+                <label for="precio">Precio (MXN)</label>
+                    <input id="precio" name="precio" type="number" min="0" step="0.01" required>
+                <button id="guardar" type="submit">Agregar producto</button>
+            </form>
+            <p id="mensaje" role="status" aria-live="polite"></p>
+            <p>Los productos agregados se conservan durante la ejecución del servidor.
+            Al reiniciarlo, se carga el arreglo inicial.</p>
+        </main>
+    </body>
+</html>
