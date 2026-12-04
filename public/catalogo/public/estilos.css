@@ -163,7 +163,9 @@ nav { display: flex; flex-wrap: wrap; gap: 1rem; }
 #modal-carrito::backdrop{ 
     background: #0f172a99;
 }
-
+.modal-button{
+  margin: 15px;
+}
 
 .footer {
   flex-wrap: wrap;
@@ -252,6 +254,9 @@ nav { display: flex; flex-wrap: wrap; gap: 1rem; }
   .lema-inferior {
     font-size: 12px;
   }
+  main {
+     max-width: auto; margin: auto;
+     }
 
   /* Menú */
   #main_bar ul {

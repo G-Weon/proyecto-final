@@ -2,7 +2,7 @@
 const { createServer } = require("node:http");
 
 // Permite leer archivos de forma asíncrona.
-const { readFile } = require("node:fs/promises");
+const { readFile, writeFile } = require("node:fs/promises");
 
 // Permite construir rutas de archivos compatibles con el sistema operativo.
 // modificacion
@@ -14,6 +14,7 @@ const host = "0.0.0.0";
 const puerto = process.env.PORT || 3000;
 const origen = `http://${host}:${puerto}`;
 
+const archivoProductos = join(__dirname, "../../../productos.json");
 // Arreglo temporal donde se almacenan los productos.
 const productos = [
     { id: 1, nombre: "Ultrasonido", precio: 500 },
@@ -29,7 +30,6 @@ const productos = [
 ];
 
 // Relaciona las rutas
-// inicia modificacion
 const archivos = {
     "/catalogo": ["catalogo.html", "text/html"],
     "/administracion": ["administracion.html", "text/html"],
@@ -40,7 +40,41 @@ const archivos = {
 
     "/estilos.css": ["estilos.css", "text/css"],
 };
-// termina modificacion
+
+/////////////////////////////////////////////////////////////////////////////////////////
+
+            //leer y guardar los productos desde el JSON
+    /////////////////////////////////////////////////////////////
+    //await pausa la ejecucion hasta que la promesa se resuelva//
+    /////////////////////////////////////////////////////////////
+//carga productos 
+async function cargarProductos() {
+    let contenido;
+    try{
+        //se lee el archivo y se convierte a JSON
+        contenido = await readFile(archivoProductos, "utf8");
+
+    }catch (error){
+        if(error.code === "ENOENT"){
+            await guardarProductos;
+            return;
+        }
+        throw error;
+    }
+        const guardado = JSON.parse(contenido);
+        //splice actualiza modificando
+        productos.splice(
+            //inicia desde 0, lee los productos y actualiza en productos nuevos
+            0, productos.length, ...guardado
+        );
+}
+
+async function guardarProductos() {
+    await writeFile(
+        archivoProductos, JSON.stringify(productos, null, 4), "utf8"
+    );
+}
+//////////////////////////////////////////////////////////////////////////////////////////
 
 // Envía una respuesta HTTP en formato JSON.
 function enviarJSON(respuesta, estado, datos) {
@@ -159,8 +193,7 @@ function validarProducto(datos, parcial = false) {
     return null;
 }
 
-// inicia modificacion
-// Carpeta raíz de public: la misma desde la que correrías python3 -m http.server.
+// Con esto apuntamos a la raiz del proyecto para el json y env
 const raiz = join(__dirname, "../..");
 
 // Tipos de archivo para el fallback estático.
@@ -176,7 +209,7 @@ const tiposMIME = {
     ".json": "application/json",
 };
 
-// Entrega cualquier archivo dentro de public, como lo haría python3 -m http.server.
+// Entrega cualquier archivo dentro de public
 async function servirEstatico(respuesta, pathname) {
     let relativa;
     try {
@@ -205,7 +238,6 @@ async function servirEstatico(respuesta, pathname) {
         enviarJSON(respuesta, 404, { error: "Ruta no encontrada" });
     }
 }
-// termina modificacion
 
 // Crea el servidor y define cómo responder a cada petición HTTP.
 const servidor = createServer(async (peticion, respuesta) => {
@@ -243,6 +275,7 @@ const servidor = createServer(async (peticion, respuesta) => {
 
             // Agrega el producto al arreglo.
             productos.push(nuevoProducto);
+            await guardarProductos();
 
             // Devuelve el producto creado.
             return enviarJSON(respuesta, 201, nuevoProducto);
@@ -300,7 +333,7 @@ const servidor = createServer(async (peticion, respuesta) => {
                     nombre: datos.nombre.trim(),
                     precio: datos.precio
                 };
-
+                await guardarProductos();
                 // Devuelve el producto actualizado.
                 return enviarJSON(respuesta, 200, productos[indice]);
 
@@ -338,6 +371,7 @@ const servidor = createServer(async (peticion, respuesta) => {
                 if (Object.hasOwn(datos, "precio")) {
                     productos[indice].precio = datos.precio;
                 }
+                await guardarProductos();
 
                 // Devuelve el producto actualizado.
                 return enviarJSON(respuesta, 200, productos[indice]);
@@ -357,14 +391,13 @@ const servidor = createServer(async (peticion, respuesta) => {
 
             // Elimina el producto utilizando su posición en el arreglo.
             const [productoEliminado] = productos.splice(indice, 1);
-
+                await guardarProductos();
             // Devuelve una confirmación.
             return enviarJSON(respuesta, 200, {
                 mensaje: "Producto eliminado correctamente.",
                 producto: productoEliminado
             });
         }
-
         // ==================================================
         // GET: CONSULTA UN PRODUCTO POR SU ID.
         // ==================================================
@@ -421,16 +454,9 @@ const servidor = createServer(async (peticion, respuesta) => {
         }
     }
 
-    // ==================================================
-    // inicia modificacion
-// ARCHIVOS ESTÁTICOS DE PUBLIC (fallback).
-    // ==================================================
-
     if (peticion.method === "GET") {
         return servirEstatico(respuesta, pathname);
     }
-// termina modificacion
-
     // ==================================================
     // RUTA NO ENCONTRADA.
     // ==================================================
@@ -439,8 +465,16 @@ const servidor = createServer(async (peticion, respuesta) => {
         error: "Ruta no encontrada"
     });
 });
+//carga los productos de json
+async function iniciar() {
+    await cargarProductos();
 
-// Inicia el servidor y muestra la dirección en la terminal.
-servidor.listen(puerto, host, () => {
-    console.log(`Servidor disponible en ${origen}`);
+    servidor.listen(puerto, host, () => {
+        console.log();
+    });
+}
+
+iniciar().catch((error) => {
+    console.error("No se pudo iniciar el servidor:", error);
+    process.exit(1);
 });

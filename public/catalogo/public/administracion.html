@@ -35,18 +35,39 @@
     </div>
         <main>
             <h1 class="title">Administración del catálogo</h1>
-                <h2 class="title">Agregar producto</h2>
-            <p>El servidor asignará el ID del producto.</p>
+                <h2 class="title">Productos</h2>
+            <p>El servidor asignará el ID (estatico) del producto.</p>
             <form id="alta-producto" class="formulario-admin">
                 <label for="nombre">Nombre</label>
                     <input id="nombre" name="nombre" type="text" maxlength="100" required>
                 <label for="precio">Precio (MXN)</label>
                     <input id="precio" name="precio" type="number" min="0" step="0.01" required>
-                <button id="guardar" type="submit">Agregar producto</button>
+                 <div>
+                    <button id="guardar" type="submit">Agregar producto</button>
+                    <button type="button" id="cancelar-edicion">
+                            Cancelar edicion
+                    </button>
+                    <a class="boton" href="catalogo">Volver atras</a>
+                </div>
             </form>
+
             <p id="mensaje" role="status" aria-live="polite"></p>
-            <p>Los productos agregados se conservan durante la ejecución del servidor.
-            Al reiniciarlo, se carga el arreglo inicial.</p>
+            
+            <!-- Modificacion de productos-->
+
+        <section id="gestion-productos">
+
+            <h2 class="title">Productos registrados</h2>
+                <p>Consulta y modifica el producto</p>
+                    <div class="lista-productos">
+                        
+                    </div>
+            <div class="lista-productos">
+                <!-- Aquí JavaScript mostrará los productos -->
+            </div>
+
+        </section>
+
         </main>
 
             <div class="footer">

@@ -1,0 +1,67 @@
+[
+    {
+        "id": 1,
+        "nombre": "Ultrasonido",
+        "precio": 500
+    },
+    {
+        "id": 2,
+        "nombre": "Rayos X",
+        "precio": 300
+    },
+    {
+        "id": 3,
+        "nombre": "Electrocardiograma",
+        "precio": 900
+    },
+    {
+        "id": 4,
+        "nombre": "Estudios de laboratorio",
+        "precio": 250
+    },
+    {
+        "id": 5,
+        "nombre": "Papanicolao",
+        "precio": 400
+    },
+    {
+        "id": 6,
+        "nombre": "Densitometría",
+        "precio": 870
+    },
+    {
+        "id": 7,
+        "nombre": "Colonoscopia",
+        "precio": 799
+    },
+    {
+        "id": 8,
+        "nombre": "Espirometría",
+        "precio": 490
+    },
+    {
+        "id": 9,
+        "nombre": "Endoscopia/Colonoscopia",
+        "precio": 900
+    },
+    {
+        "id": 10,
+        "nombre": "PCR/Influenza",
+        "precio": 900
+    },
+    {
+        "id": 11,
+        "nombre": "json",
+        "precio": 9999
+    },
+    {
+        "id": 12,
+        "nombre": "json2",
+        "precio": 123
+    },
+    {
+        "id": 13,
+        "nombre": "jsonF1",
+        "precio": 200
+    }
+]
