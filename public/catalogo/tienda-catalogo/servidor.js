@@ -509,7 +509,7 @@ const servidor = createServer(async (peticion, respuesta) => {
             typeof customer.email !== "string" ||
             !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email)) {
             return enviarJSON(respuesta, 400, {
-                error: "Revisa token, sesión, nombre o correo."
+                error: "Ingresa los datos de tu tarjeta"
             });
         }
         //validacion de precio en carrito
