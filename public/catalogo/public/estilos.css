@@ -225,6 +225,55 @@ nav { display: flex; flex-wrap: wrap; gap: 1rem; }
   text-decoration: underline;
 }
 
+/* pasarela*/
+#importe{
+  font-size: 20px;
+  font-weight: bold;
+  color:  #00529b;
+}
+  #formulario-pago .box-data {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 1rem 1rem;
+    align-items: center;
+    max-width: 40rem;
+  }
+  #formulario-pago .box-data label {
+    text-align: right;
+  }
+  #formulario-pago .box-data input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: .5rem;
+  }
+  #formulario-pago button {
+    margin-top: 1rem;
+    justify-self: start;
+  }
+
+
+
+
+
+  #resultado {
+  margin-top: 1rem;
+  padding: .75rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+#resultado:empty {
+  display: none;
+}
+#resultado.error {
+  background: #fdecea;
+  color: #8a1c13;
+  border-left: 4px solid #c0392b;
+}
+#resultado.exito {
+  background: #e8f5e9;
+  color: #1b5e20;
+  border-left: 4px solid #2e7d32;
+}
 /* adaptador movil*/
 
 @media (max-width: 768px) {  
