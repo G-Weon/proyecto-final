@@ -7,14 +7,49 @@ const { readFile, writeFile } = require("node:fs/promises");
 // Permite construir rutas de archivos compatibles con el sistema operativo.
 // modificacion
 const { join, extname, normalize, sep } = require("node:path");
-// modificacion
+//para pasarela
+const { randomUUID } = require("node:crypto");
+
 
 // Dirección local y puerto donde escuchará el servidor.
 const host = "0.0.0.0";
 const puerto = process.env.PORT || 3000;
 const origen = `http://${host}:${puerto}`;
+//////////////////////////////////////////////
+        //Pasarela
+try {
+    //para el .env
+    process.loadEnvFile(join(__dirname, "../../../.env"));
+} catch {
+}
+const OPENPAY_ID = process.env.OPENPAY_ID;
+const OPENPAY_PUBLIC_KEY = process.env.OPENPAY_PUBLIC_KEY;
+const OPENPAY_PRIVATE_KEY = process.env.OPENPAY_PRIVATE_KEY;
+// Evita enviar dos veces el mismo token
+const tokensUsados = new Set();
 
+function pasarelaConfigurada() {
+    return Boolean(OPENPAY_ID && OPENPAY_PUBLIC_KEY && OPENPAY_PRIVATE_KEY);
+}
+//////////////////////////////////////////////
 const archivoProductos = join(__dirname, "../../../productos.json");
+
+//Calculo de total de carrito
+function calcularTotalCarrito(items) {
+    if (!Array.isArray(items) || items.length === 0 || items.length > 100) {
+        return null;
+    }
+    let centavos = 0;
+    for (const item of items) {
+        const producto = productos.find(p => p.id === item?.id);
+        const cantidadValida = Number.isInteger(item?.cantidad) && item.cantidad >= 1 && item.cantidad <= 99;
+        if (!producto || !cantidadValida) {
+            return null;
+        }
+        centavos += Math.round(producto.precio * 100) * item.cantidad;
+    }
+    return centavos;
+}
 // Arreglo temporal donde se almacenan los productos.
 const productos = [
     { id: 1, nombre: "Ultrasonido", precio: 500 },
@@ -33,10 +68,12 @@ const productos = [
 const archivos = {
     "/catalogo": ["catalogo.html", "text/html"],
     "/administracion": ["administracion.html", "text/html"],
+    "/pasarela": ["pasarela.html", "text/html"],
 
     "/inicio.js": ["inicio.js", "text/javascript"],
     "/catalogo.js": ["catalogo.js", "text/javascript"],
     "/administracion.js": ["administracion.js", "text/javascript"],
+    "/scriptP.js": ["scriptP.js", "text/javascript"],
 
     "/estilos.css": ["estilos.css", "text/css"],
 };
@@ -196,7 +233,7 @@ function validarProducto(datos, parcial = false) {
 // Con esto apuntamos a la raiz del proyecto para el json y env
 const raiz = join(__dirname, "../..");
 
-// Tipos de archivo para el fallback estático.
+// Tipos de archivo para el llamado
 const tiposMIME = {
     ".html": "text/html",
     ".js": "text/javascript",
@@ -430,11 +467,126 @@ const servidor = createServer(async (peticion, respuesta) => {
             error: "Método no permitido para esta ruta."
         });
     }
+    // Solo se entrega la llave pública; la privada nunca sale del servidor.
+    if (peticion.method === "GET" && pathname === "/configuracion") {
+        if (!pasarelaConfigurada()) {
+            return enviarJSON(respuesta, 503, {
+                error: "La pasarela no está configurada en el servidor."
+            });
+        }
 
-    // ==================================================
-    // SERVIR ARCHIVOS HTML, CSS Y JAVASCRIPT.
-    // ==================================================
+        return enviarJSON(respuesta, 200, {
+            id: OPENPAY_ID,
+            llavePublica: OPENPAY_PUBLIC_KEY,
+            sandbox: true
+        });
+    }
+//Proceso de pago con token
+     if (peticion.method === "POST" && pathname === "/procesar-pago")/////////
 
+
+     
+      {
+        if (!pasarelaConfigurada()) {
+            return enviarJSON(respuesta, 503, {
+                error: "La pasarela no está configurada en el servidor."
+            });
+        }
+
+        let datos;
+        try {
+            datos = await leerJSON(peticion);
+        } catch (error) {
+            return enviarJSON(respuesta, error.estado || 400, {
+                error: error.message
+            });
+        }
+
+        const { token, device_session_id, customer, items, totalCentavos} = datos || {};
+        if (typeof token !== "string" || !token || token.length > 100 ||
+            typeof device_session_id !== "string" || !device_session_id ||
+            !customer || typeof customer.name !== "string" || !customer.name.trim() ||
+            typeof customer.email !== "string" ||
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email)) {
+            return enviarJSON(respuesta, 400, {
+                error: "Revisa token, sesión, nombre o correo."
+            });
+        }
+        //validacion de precio en carrito
+            const centavos = calcularTotalCarrito(items);
+            if (centavos === null) {
+                return enviarJSON(respuesta, 400, {
+                    error: "El carrito no es válido. Vuelve al catálogo."
+                });
+            }
+            if (centavos !== totalCentavos) {
+                return enviarJSON(respuesta, 409, {
+                    error: "Los precios o el carrito cambiaron. Vuelve al catálogo para revisar el total."
+                });
+            }
+            const monto = centavos / 100;
+        if (tokensUsados.has(token)) {
+            return enviarJSON(respuesta, 409, {
+                error: "Token ya enviado. Revisa el dashboard antes de reintentar."
+            });
+        }
+        tokensUsados.add(token);
+
+        // Identifica este intento en el dashboard de Openpay.
+        const referencia = randomUUID();
+
+        try {
+            const cargo = await fetch(
+                `https://sandbox-api.openpay.mx/v1/${OPENPAY_ID}/charges`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Basic " +
+                            Buffer.from(OPENPAY_PRIVATE_KEY + ":").toString("base64"),
+                        "X-Forwarded-For": peticion.socket.remoteAddress
+                    },
+                    body: JSON.stringify({
+                        source_id: token,
+                        method: "card",
+                        amount: monto,
+                        currency: "MXN",
+                        description: "Pago estudios",
+                        order_id: referencia,
+                        device_session_id,
+                        customer: {
+                            name: customer.name.trim(),
+                            email: customer.email.trim()
+                        }
+                    }),
+                    signal: AbortSignal.timeout(30000)
+                }
+            );
+
+            const resultado = await cargo.json();
+            if (!cargo.ok) {
+                return enviarJSON(respuesta, 400, {
+                    error: resultado.description || "Openpay rechazó la solicitud.",
+                    codigo: resultado.error_code,
+                    referencia
+                });
+            }
+
+            // Solo se devuelven los datos necesarios para mostrar el resultado.
+            return enviarJSON(respuesta, 200, {
+                id: resultado.id,
+                estado: resultado.status,
+                monto: resultado.amount,
+                referencia
+            });
+        } catch {
+            // Si la conexión se corta, el cargo pudo crearse igual.
+            return enviarJSON(respuesta, 502, {
+                error: "Resultado sin confirmar. Revisa el dashboard antes de reintentar.",
+                referencia
+            });
+        }
+    }
     // Comprueba si la ruta solicitada existe en el objeto archivos.
     if (peticion.method === "GET" && Object.hasOwn(archivos, pathname)) {
 
