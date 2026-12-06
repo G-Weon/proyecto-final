@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pago</title>
+    <link rel="stylesheet" href="/estilos.css">
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Playfair+Display:wght@600;700&family=Lora:wght@400&display=swap" rel="stylesheet">
+    <script src="https://resources.openpay.mx/lib/openpay-js/1.2.38/openpay.v1.min.js"></script>
+    <script src="https://resources.openpay.mx/lib/openpay-data-js/1.2.38/openpay-data.v1.min.js"></script>
+        <script src="/scriptP.js?v=" defer></script>
+</head>
+<body>
+            <div id="logf">
+    <header id="head">
+        <img src="/imagen/Logo.png" alt="Logo Laboratorio Clínico La Piedad">
+    <div class="logo-text">
+        <p class="subtitulo-superior">Análisis clínicos y gabinete</p>
+    
+        <h1 class="titulo-principal">La Piedad</h1 >
+    
+<div class="linea-divisoria"></div>
+
+    <p class="lema-inferior">Ética y precisión al cuidado de su salud</p>
+        </div>
+
+    </header>
+    <nav id="main_bar">
+        <ul>
+        <li><a href="/index.html">Inicio</a></li>
+        <li><a href="/index.html#ad"> Conocenos</a></li>
+        <li><a href="/index.html#contact">Contacto</a></li>
+        <li><a href="/index.html#esp"> Nuestros Servicios</a></li>
+        <li><a href="https://wa.me/525513582029?text=Quiero%20recibir%20informaci%C3%B3n" target="_blank"> Agenda tu cita </a></li>
+        </ul>
+    </nav>
+    </div>
+        <main>
+              <h1 class="title">Pago de prueba</h1>
+  <p>Sandbox de Openpay. Utiliza datos ficticios y tarjetas de prueba.</p>
+  <p id="importe">Cargando importe…</p>
+  <form id="formulario-pago">
+  <div class="box-data">
+    <label for="titular">Nombre del titular</label>
+    <input id="titular" required maxlength="80">
+
+    <label for="email">Correo de prueba</label>
+    <input id="email" type="email" required maxlength="100">
+    <label for="tarjeta">Número de tarjeta de prueba</label>
+
+    <input id="tarjeta" inputmode="numeric" required pattern="[0-9 ]{13,23}">
+    <label for="mes">Mes de expiración</label>
+
+    <input id="mes" type="number" min="1" max="12" required>
+    <label for="anio">Año de expiración con cuatro dígitos</label>
+
+    <input id="anio" type="number" required>
+    <label for="cvv">CVV de prueba</label>
+
+    <input id="cvv" type="password" inputmode="numeric" pattern="[0-9]{3,4}" required>
+    <input id="campo-sesion" type="hidden" name="device_session_id">
+</div>
+    <button id="pagar" type="submit" disabled>Pagar en sandbox</button>
+    <button id="enviar" type="submit" disabled> Enviar recibo a telegram</button>
+  </form>
+  <p id="resultado" role="status"></p>
+        </main>
+            <div class="footer">
+        <hr class="linea-divisoria">
+        <footer>
+            <div id="f-footer">
+                <div>
+                    <p> ® 2026 Ernesto Gael Rios Gonzalez</p>
+                    <div class="elements-footer">
+                        <ul>
+                            <li>
+                                <a href="ernestogaelrios@gmail.com">Correo electronico personal</a>
+                            </li>
+                            <li>
+                                <a href="gael.rios@estudiantxs.uacm.edu.mx">Correo institucional</a>
+                            </li>
+                            <li>
+                                <a href="https://github.com/G-Weon">GitHub</a>
+                            </li>
+                            <li>
+                                <a href="https://www.instagram.com/egr.deb/"> Instagram</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+                <div id="c-footer">
+                        <p>Laboratorio Clinico la Piedad</p>
+                    <ul>
+                        <li>
+                            <a href="https://wa.me/525513582029?text=Quiero%20recibir%20informaci%C3%B3n" target="_blank"> Contacto</a>
+                        </li>
+                        <li>
+                            <p>Direccion: Zempoala 1, Vértiz Narvarte, Benito Juárez, 03600 Ciudad de México, CDMX</p>
+                            <a href="https://google.com/maps/dir/?api=1&destination=19.382816394784918,-99.14950390423695&travelmode=driving">Como llegar</a>
+                        </li>
+                    </ul>
+                </div>
+                <div id="e-footer">
+                </div>
+        </footer>
+    </div>
+    </body>
+</html>

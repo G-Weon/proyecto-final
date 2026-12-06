@@ -11,6 +11,13 @@ const estadoCarrito = document.querySelector("#estado-carrito");
 const pagar = document.querySelector("#pagar");
 const vaciarCarrito = document.querySelector("#vaciar-carrito");
 
+// Relaciona las rutas
+const archivos = {
+    "/pasarela": ["pasarela.html", "text/html"],
+
+    "/estilos.css": ["estilos.css", "text/css"],
+};
+
                         // Carrito
 // Cada artículo guarda el producto y su cantidad durante esta visita a la página.
 const carrito = [];
@@ -158,7 +165,7 @@ function actualizarCarrito() {
   pagar.disabled = carrito.length === 0;
   vaciarCarrito.disabled = carrito.length === 0;
 
-  //analiza el carrito
+    //analiza el carrito
   estadoCarrito.textContent = carrito.length === 0
   //si no hay productos  
   ? "El carrito está vacío."
@@ -187,17 +194,16 @@ vaciarCarrito.addEventListener("click", () => {
   actualizarCarrito();
 });
 
-// Muestra el total en la consola del navegador.
+// Guarda el precio en el carrito
 pagar.addEventListener("click", () => {
   if (carrito.length === 0) {
     return;
   }
-  const total = calcularTotalCentavos() / 100;
-  console.log("total a pagar: " + total.toFixed(2));
+  const datosPago = {
+    items: carrito.map(articulo => ({ id: articulo.id, cantidad: articulo.cantidad })),
+    totalCentavos: calcularTotalCentavos(),
+  };
+  sessionStorage.setItem("carritoPasarela", JSON.stringify(datosPago));
+  window.location.href = "/pasarela";
 });
-
-// ==================================================
-// INICIO
-// ==================================================
-// Antes estaba dentro de actualizarCarrito(), así que el catálogo nunca se cargaba.
 cargarCatalogo();
